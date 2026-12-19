@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 import { parseHeader } from "../../src/lib/validate";
 
-test("homepage categories, fuzzy accents, localization, themes, and direct tool navigation work", async ({ page }) => {
+test("homepage categories, fuzzy accents, localization, themes, and direct tool navigation work", async ({ page, isMobile }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Powerful image tools.");
   const slider = page.getByRole("slider", { name: /Compare original iris/ });
@@ -15,6 +15,7 @@ test("homepage categories, fuzzy accents, localization, themes, and direct tool 
   await expect(page.getByText("No matching tools")).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
   await expect(page.locator(".tool-card")).toHaveCount(10);
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByLabel("Theme", { exact: true }).selectOption("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("link", { name: /Switch to Vietnamese/ }).click();

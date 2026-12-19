@@ -42,6 +42,7 @@ export function HeaderControls({ locale, slug }: { locale: Locale; slug: string 
     <Link className="language-link" href={route(other, slug)} hrefLang={other} title={other === "vi" ? "Tiếng Việt" : "English"} aria-label={l("EN, Switch to Vietnamese", "VI, Chuyển sang tiếng Anh")}><Globe2 size={17} aria-hidden="true" /><span>{locale.toUpperCase()}</span><ChevronDown size={12} aria-hidden="true" /></Link>
     <label className="theme-control" title={l("Theme", "Giao diện")}>
       <Icon size={17} aria-hidden="true" />
+      <span className="mobile-theme-label">{l("Theme", "Giao diện")}<ChevronDown size={12} aria-hidden="true" /></span>
       <select aria-label={l("Theme", "Giao diện")} value={mode} onChange={event => setTheme(event.target.value as Theme)}>
         <option value="system">{l("System", "Hệ thống")}</option><option value="light">{l("Light", "Sáng")}</option><option value="dark">{l("Dark", "Tối")}</option>
       </select>

@@ -103,17 +103,10 @@ input[type="range"], input[type="checkbox"], progress { accent-color: var(--prim
 
 @media (max-width: 1020px) {
   .hero-grid { gap: 28px; }
-  .header-inner { gap: 11px; }
-  .main-nav { gap: 16px; }
 }
 
 @media (max-width: 800px) {
   .container { width: min(100% - 38px, 1160px); }
-  .header-inner { min-height: 62px; }
-  .main-nav { gap: 12px; font-size: 13px; }
-  .header-actions { gap: 5px; }
-  .ecosystem-link { display: none; }
-  .mobile-ecosystem { display: inline-flex; align-items: center; gap: 4px; }
   .hero-grid { grid-template-columns: 1fr 1fr; min-height: 0; padding-block: 40px; gap: 20px; }
   .hero h1 { font-size: clamp(34px, 5vw, 48px); }
   .hero-description { margin-top: 14px; font-size: 14px; }
@@ -129,16 +122,11 @@ input[type="range"], input[type="checkbox"], progress { accent-color: var(--prim
 
 @media (max-width: 570px) {
   .container { width: calc(100% - 32px); }
-  .header-inner { grid-template-columns: 1fr auto; grid-template-rows: 55px 41px; gap: 0; }
-  .brand { font-size: 19px; }
-  .brand-mark { width: 31px; height: 31px; }
-  .main-nav { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--border); gap: 19px; }
-  .header-actions { grid-row: 1; grid-column: 2; }
-  .language-link, .theme-control { min-height: 37px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 25px; padding-block: 31px 27px; }
-  .hero h1 { font-size: clamp(37px, 9.5vw, 49px); }
-  .hero-kicker { margin-bottom: 12px; }
-  .hero-description { font-size: 15px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 26px; padding-block: 32px 27px; }
+  .hero h1 { font-size: clamp(37px, 9.5vw, 49px); line-height: 1.08; }
+  .hero-kicker { margin-bottom: 14px; }
+  .hero-description { margin-top: 16px; font-size: 15px; }
+  .hero-actions { margin-top: 20px; }
   .hero-actions .button { min-height: 43px; }
   .demo { padding-inline: 8px; }
   .demo-heading { min-height: 44px; }
@@ -159,8 +147,6 @@ input[type="range"], input[type="checkbox"], progress { accent-color: var(--prim
   .tool-icon svg { width: 18px; height: 18px; }
   .privacy-section { padding-bottom: 40px; }
   .privacy-panel { padding: 17px; grid-template-columns: 1fr; gap: 17px; }
-  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .footer-bottom { font-size: 11px; }
   .information { padding-block: 35px 50px; }
   .tool-page { padding-block: 18px 38px; }
   .tool-intro { margin-block: 15px 17px; }
