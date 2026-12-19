@@ -82,7 +82,7 @@ a, button, input, select, summary { -webkit-tap-highlight-color: transparent; }
 .header-panel { display: contents; }
 .header-menu-toggle, .mobile-theme-label { display: none; }
 .brand { display: inline-flex; width: fit-content; gap: 9px; align-items: center; font-size: 20px; font-weight: 730; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
-.brand-mark { width: 33px; height: 33px; display: grid; place-items: center; color: #fff; background: #7040dc; border-radius: 8px; box-shadow: 0 1px 3px #5c2ac534; }
+.brand-mark { width: 33px; height: 33px; flex: none; background: url("/icons/icon.svg") center / contain no-repeat; }
 .main-nav { display: flex; align-items: center; gap: 29px; color: var(--muted-foreground); font-size: 14px; font-weight: 530; white-space: nowrap; }
 .main-nav a { padding-block: 10px; }
 .main-nav a:hover, .main-nav a[aria-current] { color: var(--accent); }

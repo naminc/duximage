@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Box, Images } from "lucide-react";
+import { ArrowUpRight, Box } from "lucide-react";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { localized, route, type Locale } from "@/i18n/config";
@@ -7,7 +7,10 @@ import { HeaderControls } from "./header-controls";
 import { HeaderMenu } from "./header-menu";
 
 export function Brand({ locale }: { locale: Locale }) {
-  return <Link href={route(locale)} className="brand" aria-label="DuxImage"><span className="brand-mark"><Images size={19} strokeWidth={2.15} aria-hidden="true" /></span><span>DuxImage</span></Link>;
+  return <Link href={route(locale)} className="brand" aria-label="DuxImage">
+    <span className="brand-mark" aria-hidden="true" />
+    <span>DuxImage</span>
+  </Link>;
 }
 
 export async function Shell({ locale, slug, children }: { locale: Locale; slug: string; children: ReactNode }) {
