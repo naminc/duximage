@@ -7,6 +7,6 @@ export function route(locale: Locale, slug = "") {
   return slug ? prefix + "/" + slug + "/" : prefix + "/";
 }
 export const messages = {
-  en: { site: { tools: "All tools", features: "Features", about: "About", skip: "Skip to content", tagline: "Free, private & powerful image tools." } },
-  vi: { site: { tools: "Tất cả công cụ", features: "Tính năng", about: "Giới thiệu", skip: "Chuyển đến nội dung", tagline: "Công cụ hình ảnh miễn phí, riêng tư và mạnh mẽ." } }
+  en: { site: { tools: "All tools", features: "Features", about: "About", skip: "Skip to content" } },
+  vi: { site: { tools: "Tất cả công cụ", features: "Tính năng", about: "Giới thiệu", skip: "Chuyển đến nội dung" } }
 };

@@ -60,23 +60,20 @@ test("the compact shell fits English and Vietnamese in both themes", async ({ pa
           expect(box?.height).toBeGreaterThanOrEqual(44);
           const initialHeaderHeight = (await page.locator(".site-header").boundingBox())!.height;
           const footer = page.getByRole("contentinfo");
-          const footerGrid = footer.locator(".footer-grid");
-          const layout = await footerGrid.evaluate(grid => {
-            const [brand, product, resources, ecosystem] = Array.from(grid.children, element => element.getBoundingClientRect());
+          const layout = await footer.locator(".footer-inner").evaluate(inner => {
+            const [brand, navigation] = Array.from(inner.children, element => element.getBoundingClientRect());
             return {
-              width: grid.getBoundingClientRect().width,
-              brandWidth: brand.width,
-              columnWidthDifference: Math.abs(product.width - resources.width),
-              headingsAligned: product.top === resources.top,
-              ecosystemWidth: ecosystem.width,
-              ecosystemBelow: ecosystem.top >= Math.max(product.bottom, resources.bottom)
+              alignedLeft: brand.left === navigation.left,
+              navigationBelow: navigation.top >= brand.bottom
             };
           });
-          expect(layout.brandWidth).toEqual(layout.width);
-          expect(layout.columnWidthDifference).toBeLessThan(1);
-          expect(layout.headingsAligned).toBe(true);
-          expect(layout.ecosystemWidth).toEqual(layout.width);
-          expect(layout.ecosystemBelow).toBe(true);
+          expect(layout).toEqual({ alignedLeft: true, navigationBelow: true });
+          const links = footer.getByRole("navigation", { name: locale === "vi" ? "Điều hướng cuối trang" : "Footer navigation" }).getByRole("link");
+          expect(await links.evaluateAll(items => items.map(item => item.getAttribute("href")))).toEqual(
+            ["tools", "about", "privacy", "terms", "licenses"].map(slug => `${prefix}/${slug}/`)
+          );
+          const ecosystem = footer.getByRole("navigation", { name: locale === "vi" ? "Hệ sinh thái" : "Ecosystem" });
+          await expect(ecosystem.getByRole("link")).toHaveText(["StackDux", "DuxBooth", "GitHub"]);
           await expect(footer.getByRole("link", { name: "naminc" })).toHaveAttribute("href", "https://naminc.dev");
 
           for (const colorScheme of ["light", "dark"] as const) {
@@ -97,7 +94,7 @@ test("the compact shell fits English and Vietnamese in both themes", async ({ pa
   }
 });
 
-test("desktop keeps navigation, preferences, and the four-column footer visible", async ({ page }) => {
+test("desktop shows the footer brand and navigation side by side", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const banner = page.getByRole("banner");
@@ -105,7 +102,11 @@ test("desktop keeps navigation, preferences, and the four-column footer visible"
   await expect(banner.getByRole("navigation").getByRole("link", { name: "Features" })).toBeVisible();
   await expect(banner.getByLabel("Theme", { exact: true })).toBeVisible();
   await expect(banner.getByRole("link", { name: "StackDux" })).toBeVisible();
-  const rows = await page.locator(".footer-grid > div").evaluateAll(groups => groups.map(group => group.getBoundingClientRect().top));
-  expect(rows).toHaveLength(4);
-  expect(new Set(rows).size).toBe(1);
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("navigation", { name: "Footer navigation" }).getByRole("link")).toHaveCount(5);
+  const sideBySide = await footer.locator(".footer-inner").evaluate(inner => {
+    const [brand, navigation] = Array.from(inner.children, element => element.getBoundingClientRect());
+    return brand.right <= navigation.left && Math.abs(brand.top + brand.height / 2 - navigation.top - navigation.height / 2) < 1;
+  });
+  expect(sideBySide).toBe(true);
 });
