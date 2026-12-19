@@ -1,0 +1,20 @@
+U²-Netp model
+Authors: Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan,
+Osmar Zaiane, and Martin Jagersand.
+
+U²-Net: Going Deeper with Nested U-Structure for Salient Object Detection.
+Pattern Recognition, volume 106, 2020, article 107404.
+
+Upstream: https://github.com/xuebinqin/U-2-Net
+ONNX export: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+Original export SHA-256: 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8
+
+Modified by StackDux for DuxImage. The bundled graph sets ceil_mode to 0
+in 33 unpadded 2 by 2, stride-2 MaxPool operators with even spatial sizes
+at the exported 320 by 320 input shape. This preserves pooling windows
+and output shapes while making these operators compatible with the ONNX
+Runtime JSEP WebGPU kernel. Tensor weights were not modified.
+
+Bundled graph SHA-256: f682da7d57ea59c2208e0b2d4c4b60f393e38a4a8badf83288d54f94e4e9bbea
+
+See LICENSE-U2NET.txt and LICENSE-REMBG.txt for redistribution terms.
