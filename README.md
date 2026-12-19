@@ -1,5 +1,11 @@
 # DuxImage
 
+[![Version](https://img.shields.io/github/package-json/v/naminc/duximage?branch=main&style=flat-square&label=Version&logo=git&logoColor=white&color=7040dc)](package.json)
+[![Validate](https://img.shields.io/github/actions/workflow/status/naminc/duximage/ci.yml?branch=main&style=flat-square&label=Validate&logo=github&logoColor=white)](https://github.com/naminc/duximage/actions/workflows/ci.yml)
+[![Node.js ≥22.12](https://img.shields.io/badge/Node.js-%E2%89%A522.12-43853d?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![Website built with Next.js 16](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://image.stackdux.com)
+
 DuxImage is StackDux’s free browser-based image toolkit for [image.stackdux.com](https://image.stackdux.com). It has no accounts, ads, subscriptions, or image-processing APIs. Selected files and exported images stay on the device.
 
 ## Run locally
