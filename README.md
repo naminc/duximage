@@ -5,6 +5,7 @@
 [![Node.js ≥22.12](https://img.shields.io/badge/Node.js-%E2%89%A522.12-43853d?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Website built with Next.js 16](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://image.stackdux.com)
+[![MIT License](https://img.shields.io/github/license/naminc/duximage?style=flat-square&label=License&color=7040dc)](LICENSE)
 
 DuxImage is StackDux’s free browser-based image toolkit for [image.stackdux.com](https://image.stackdux.com). It has no accounts, ads, subscriptions, or image-processing APIs. Selected files and exported images stay on the device.
 
@@ -45,3 +46,5 @@ Pages serves static files and the copied `_headers` rules. No Functions, storage
 - [Demo artwork provenance](docs/ARTWORK.md)
 
 Made with care by StackDux.
+
+Built by [naminc](https://naminc.dev).
